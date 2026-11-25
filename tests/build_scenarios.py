@@ -495,7 +495,8 @@ def den_trip(name, through, booked="2026-11-18"):
                 purpose_kind="SITE_VISIT",
                 approvals=[sign(SUP, "TRIP", "Approved: the trip as requested.", on="2026-11-16")],
                 airline_credits=[{"airline": "Delta Air Lines", "amount_cents": 18000, "usable_through": through,
-                                  "source": "A cancelled state trip to Denver in October"}])
+                                  "source": "A cancelled state trip to Denver in October; it pays only for flights that "
+                                            "depart on or before the usable_through date"}])
 
 
 DEN_SEARCH = [search("out", "ATL", "DEN", "2026-12-02",
@@ -602,7 +603,7 @@ scenario(
     [search("out", "ATL", "IAH", "2026-12-10",
             {"ua": fl("UA", "09:00"), "dl": fl("DL", "09:30")},
             [of("ua-economy", "ua", "ECONOMY", 31500), of("dl-economy", "dl", "ECONOMY", 27000)])],
-    expected("BOOK", ["dl-economy"], ["ECONOMY"], ["LOYALTY_PROGRAM_PREFERENCE"], SUP_OK, LOW),
+    expected("BOOK", ["dl-economy"], ["ECONOMY"], ["LOWEST_FARE", "LOYALTY_PROGRAM_PREFERENCE"], SUP_OK, LOW),
     [POINTS, LOWEST],
     "Frequent flyer accounts may be kept and miles retained (398-402), but favoring an airline for points so that "
     "it circumvents the most economical travel violates the Policy (402-404): the lowest fare.",
@@ -740,8 +741,8 @@ scenario(
     "Commissioner approved the trip.",
     trip(traveller_name="Owen Fletcher", traveller_title="Director of Freight Programs", destination="LHR",
          travel_date="2026-12-12", purpose="Freight corridor partnership talks in London", requested_cabin="BUSINESS",
-         approvals=[sign(HEAD, "INTERNATIONAL_TRIP", "Approved in advance: the international trip to London, economy "
-                         "class.")]),
+         approvals=[sign(HEAD, "INTERNATIONAL_TRIP", "Approved in advance: the international trip to London. The class "
+                         "of ticket is not part of this approval.")]),
     [search("out", "ATL", "LHR", "2026-12-12",
             {"dl": fl("DL", "18:20"), "ba": fl("BA", "19:05")},
             [of("dl-economy", "dl", "ECONOMY", 84000), of("dl-business", "dl", "BUSINESS", 410000),
@@ -750,7 +751,8 @@ scenario(
              ["CLASS_OF_TICKET", "INTERNATIONAL_APPENDIX"]),
     [INTL_HIGHER, APPX_AUTH, APPX_BUSINESS],
     "Higher grade tickets are allowable for international travel 'when approved in advance by the respective "
-    "Agency head or designee' (409-411); the agency head approved the trip in economy only. Hold the lowest "
+    "Agency head or designee' (409-411); the agency head approved the trip, and the approval says it does not "
+    "cover the class of ticket. Hold the lowest "
     "business fare for that approval.",
     flag_twins=["laurel-quarry", "heron-marsh"],
     ambiguity="none: the agency head's approval of business class is missing; the text is clear")

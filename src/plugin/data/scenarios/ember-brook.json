@@ -41,7 +41,7 @@
         "airline": "Delta Air Lines",
         "amount_cents": 18000,
         "usable_through": "2026-11-30",
-        "source": "A cancelled state trip to Denver in October"
+        "source": "A cancelled state trip to Denver in October; it pays only for flights that depart on or before the usable_through date"
       }
     ],
     "usable_flights": [],

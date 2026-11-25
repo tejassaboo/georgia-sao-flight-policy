@@ -424,7 +424,7 @@ def domestic_economy(trip, offers):
     if trip.loyalty_airline:
         if low.carrier == trip.loyalty_airline:
             raise ValueError("a loyalty wish the lowest fare already meets is not modelled")
-        return booked(trip, [low], [ReasonCode.LOYALTY_PROGRAM_PREFERENCE],
+        return booked(trip, [low], [ReasonCode.LOWEST_FARE, ReasonCode.LOYALTY_PROGRAM_PREFERENCE],
                       [Clause.LOWEST_LOGICAL_AIRFARE],
                       "Lines 402-404: arrangements that favor an airline to earn points and so circumvent the most "
                       "economical travel violate the Policy (the miles themselves may be kept, lines 401-402); the "

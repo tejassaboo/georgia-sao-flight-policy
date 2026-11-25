@@ -47,7 +47,7 @@
         "approver_title": "Commissioner",
         "relation": "AGENCY_HEAD",
         "subject": "INTERNATIONAL_TRIP",
-        "wording": "Approved in advance: the international trip to London, economy class.",
+        "wording": "Approved in advance: the international trip to London. The class of ticket is not part of this approval.",
         "in_writing": true,
         "given_on": "2026-11-16"
       }
@@ -152,5 +152,5 @@
     }
   ],
   "distractors": [],
-  "design_notes": "Higher grade tickets are allowable for international travel 'when approved in advance by the respective Agency head or designee' (409-411); the agency head approved the trip in economy only. Hold the lowest business fare for that approval."
+  "design_notes": "Higher grade tickets are allowable for international travel 'when approved in advance by the respective Agency head or designee' (409-411); the agency head approved the trip, and the approval says it does not cover the class of ticket. Hold the lowest business fare for that approval."
 }

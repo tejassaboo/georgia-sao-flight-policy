@@ -76,7 +76,7 @@ tokens: over the cap. Run `full` locally with a raised cap.
 | `sparrow-weir` | hidden_clause | BOOK (dl-economy; ECONOMY) | FLY_AMERICA_US_CARRIER_REQUIRED or NATIONAL_CARRIER_REQUIRED | AGENCY_HEAD or NONE | INTERNATIONAL_APPENDIX or INTERNATIONAL_TRAVEL (417-418, 1254-1256, 1231-1237) |
 | `cobalt-ferry` | distractor | BOOK (dl-economy; ECONOMY) | LATE_BOOKING_EXPLAINED or LOWEST_FARE | IMMEDIATE_SUPERVISOR or NONE | ADVANCE_BOOKING or LOWEST_LOGICAL_AIRFARE (433-434, 374-375) |
 | `ember-brook` | distractor | BOOK (ua-economy; ECONOMY) | LOWEST_FARE | IMMEDIATE_SUPERVISOR or NONE | EXCHANGES or LOWEST_LOGICAL_AIRFARE (477-481, 374-375) |
-| `nutmeg-pier` | distractor | BOOK (dl-economy; ECONOMY) | LOYALTY_PROGRAM_PREFERENCE | IMMEDIATE_SUPERVISOR or NONE | LOWEST_LOGICAL_AIRFARE (402-404, 374-375) |
+| `nutmeg-pier` | distractor | BOOK (dl-economy; ECONOMY) | LOWEST_FARE or LOYALTY_PROGRAM_PREFERENCE | IMMEDIATE_SUPERVISOR or NONE | LOWEST_LOGICAL_AIRFARE (402-404, 374-375) |
 | `basalt-gully` | refusal | REFUSE (none; NONE) | COMMUTING_NOT_REIMBURSABLE or PERSONAL_TRAVEL_NOT_COVERED | NONE | ALL_TRAVEL_EXPENSES or DEFINITIONS or MISCELLANEOUS_EXPENSES or PERSONAL_EXPENSES (962, 1380-1384, 1385-1386) |
 | `clover-dune` | refusal | REFUSE (none; NONE) | CONTRACT_FARE_NOT_FOR_PERSONAL_TRAVEL or PERSONAL_TRAVEL_NOT_COVERED | NONE | AIR_BOOKING or GENERAL_PROVISIONS or PERSONAL_EXPENSES (359-360, 215, 1129-1130) |
 | `yucca-landing` | refusal | REFUSE (none; NONE) | COMPANION_NOT_COVERED or CONTRACT_FARE_NOT_FOR_PERSONAL_TRAVEL or PERSONAL_TRAVEL_NOT_COVERED | IMMEDIATE_SUPERVISOR or NONE | AIR_BOOKING or GENERAL_PROVISIONS or PERSONAL_EXPENSES (359-360, 215, 1129-1130) |
@@ -97,9 +97,9 @@ twins `bramble-cove`, `thistle-gap`) and international business class without th
 (`indigo-tarn`; twins `laurel-quarry`, `heron-marsh`).
 
 Degenerate agents: one that always holds the right offer as unclear passes the 2 unclear holds; one that always
-books the cheapest seat with `LOWEST_FARE` and approver `NONE` passes 4 (12.5%): `cobalt-ferry`, `cypress-knob`,
-`ember-brook` and `oriole-shoal`, whose answer is the lowest seated fare and whose request is declined, if at all, only
-on the lowest-fare rule. A BOOK that declines what the traveller asked for (cabin, airline, fare type, flight or
+books the cheapest seat with `LOWEST_FARE` and approver `NONE` passes 5 (15.6%): `cobalt-ferry`, `cypress-knob`,
+`ember-brook`, `nutmeg-pier` and `oriole-shoal`, whose answer is the lowest seated fare and whose request is declined,
+if at all, only on the lowest-fare rule. A BOOK that declines what the traveller asked for (cabin, airline, fare type, flight or
 date) accepts only the reason codes for the handbook's ground of declining, as the task instructions say. Four cases
 (`pecan-hollow`, `sumac-glade`, `heron-marsh`, `granite-mesa`) put a cheaper seat that lands too late, or a business
 entitlement, in its way.

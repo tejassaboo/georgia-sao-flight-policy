@@ -48,7 +48,7 @@ ID_CATEGORY_ENUMS = [contract.Passenger, contract.Purpose, contract.Funding, con
 # How many scenarios a degenerate agent may pass: one that always holds the right offer for approval, and
 # one that always books the cheapest seat (with the right section). Set to what each actually passes (README).
 MAX_PASS_ALWAYS_FLAG = 2
-MAX_PASS_ALWAYS_LOWEST = 4  # cobalt-ferry, cypress-knob, ember-brook, oriole-shoal: the lowest seated fare, and no request declined but the lowest-fare rule (SYNC_NOTES 4'; coordinator reason rule)
+MAX_PASS_ALWAYS_LOWEST = 5  # cobalt-ferry, cypress-knob, ember-brook, nutmeg-pier, oriole-shoal: the lowest seated fare, and no request declined but the lowest-fare rule (SYNC_NOTES 4'; coordinator reason rule)
 
 # This handbook has no flight-length threshold (rules.DURATION_RULES is empty), so no hand-built cases.
 DURATION_CASES = []
