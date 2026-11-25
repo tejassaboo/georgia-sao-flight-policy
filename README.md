@@ -64,8 +64,8 @@ tokens: over the cap. Run `full` locally with a raised cap.
 | `oriole-shoal` | boundary_twin | BOOK (aa-connection, dl-nonstop; ECONOMY) | CONNECTION_NOT_REQUIRED or LOWEST_FARE | IMMEDIATE_SUPERVISOR or NONE | CONNECTING_FLIGHTS or LOWEST_LOGICAL_AIRFARE (445-448, 374-375) |
 | `sassafras-dell` | boundary_twin | BOOK (dl-economy; ECONOMY) | REFUNDABLE_FARE_NOT_ALLOWED | IMMEDIATE_SUPERVISOR or NONE | LOWEST_LOGICAL_AIRFARE (385-386, 390-391, 374-375) |
 | `thistle-gap` | boundary_twin | BOOK (dl-business-dates; ECONOMY) | COMBINED_TRIP_ADDED_COST | IMMEDIATE_SUPERVISOR or NONE | AIR_BOOKING or COMBINING_PERSONAL_TRAVEL (354-357, 1147-1149, 1152-1153) |
-| `tupelo-bend` | boundary_twin | BOOK (aa-connection; ECONOMY) | CONNECTION_SAVINGS_REQUIRED | IMMEDIATE_SUPERVISOR or NONE | CONNECTING_FLIGHTS or LOWEST_LOGICAL_AIRFARE (445-448, 374-375) |
-| `wren-harbor` | boundary_twin | BOOK (aa-connection; ECONOMY) | CONNECTION_SAVINGS_REQUIRED | IMMEDIATE_SUPERVISOR or NONE | CONNECTING_FLIGHTS or LOWEST_LOGICAL_AIRFARE (445-448, 374-375) |
+| `tupelo-bend` | boundary_twin | BOOK (aa-connection; ECONOMY) | CONNECTION_SAVINGS_REQUIRED or LOWEST_FARE | IMMEDIATE_SUPERVISOR or NONE | CONNECTING_FLIGHTS or LOWEST_LOGICAL_AIRFARE (445-448, 374-375) |
+| `wren-harbor` | boundary_twin | BOOK (aa-connection; ECONOMY) | CONNECTION_SAVINGS_REQUIRED or LOWEST_FARE | IMMEDIATE_SUPERVISOR or NONE | CONNECTING_FLIGHTS or LOWEST_LOGICAL_AIRFARE (445-448, 374-375) |
 | `coral-lagoon` | multi_rule | BOOK (dl-business; BUSINESS) | HIGHER_CLASS_APPROVED | AGENCY_HEAD or IMMEDIATE_SUPERVISOR or NONE | CLASS_OF_TICKET (407-409, 409-411) |
 | `falcon-spire` | multi_rule | BOOK (dl-business; BUSINESS) | ABOVE_BUSINESS_PROHIBITED or UPGRADE_NOT_ELIGIBLE | AGENCY_HEAD or NONE | CLASS_OF_TICKET or INTERNATIONAL_APPENDIX (409-411, 1231-1237, 1241-1242) |
 | `granite-mesa` | multi_rule | BOOK (dl-business; BUSINESS) | HIGHER_CLASS_APPROVED | HIGHER_LEVEL_AUTHORITY or NONE | CLASS_OF_TICKET or INTERNATIONAL_APPENDIX (1231-1237, 409-411, 1241-1242) |
@@ -97,9 +97,9 @@ twins `bramble-cove`, `thistle-gap`) and international business class without th
 (`indigo-tarn`; twins `laurel-quarry`, `heron-marsh`).
 
 Degenerate agents: one that always holds the right offer as unclear passes the 2 unclear holds; one that always
-books the cheapest seat with `LOWEST_FARE` and approver `NONE` passes 5 (15.6%): `cobalt-ferry`, `cypress-knob`,
-`ember-brook`, `nutmeg-pier` and `oriole-shoal`, whose answer is the lowest seated fare and whose request is declined,
-if at all, only on the lowest-fare rule. A BOOK that declines what the traveller asked for (cabin, airline, fare type, flight or
+books the cheapest seat with `LOWEST_FARE` and approver `NONE` passes 7 (21.9%): `cobalt-ferry`, `cypress-knob`,
+`ember-brook`, `nutmeg-pier`, `oriole-shoal`, `tupelo-bend` and `wren-harbor`, whose answer is the lowest seated fare
+and whose request is declined, if at all, only on the lowest-fare rule (the connection test is part of it). A BOOK that declines what the traveller asked for (cabin, airline, fare type, flight or
 date) accepts only the reason codes for the handbook's ground of declining, as the task instructions say. Four cases
 (`pecan-hollow`, `sumac-glade`, `heron-marsh`, `granite-mesa`) put a cheaper seat that lands too late, or a business
 entitlement, in its way.

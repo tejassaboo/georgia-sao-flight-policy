@@ -537,7 +537,9 @@ def nonstop_or_connection(trip, plain, low):
     adds = connection.elapsed_minutes - nonstop.elapsed_minutes
     clauses = [Clause.CONNECTING_FLIGHTS, Clause.LOWEST_LOGICAL_AIRFARE]
     if saves >= CONNECTION_SAVING_CENTS and adds <= CONNECTION_ADDED_MINUTES:
-        return booked(trip, [connection], [ReasonCode.CONNECTION_SAVINGS_REQUIRED], clauses,
+        # The nonstop asked for is declined on the connection test, part of the lowest-fare rule, so LOWEST_FARE is
+        # accepted beside the specific code (lead's decision, as in every plugin; w2 cross-plugin review).
+        return booked(trip, [connection], [ReasonCode.CONNECTION_SAVINGS_REQUIRED, ReasonCode.LOWEST_FARE], clauses,
                       f"Lines 445-446: the connection saves {saves} cents (at least $200.00) and adds {adds} minutes "
                       "(not more than two hours) to travel time, on one airline: it should be chosen over the nonstop.")
     return booked(trip, [connection, nonstop], [ReasonCode.CONNECTION_NOT_REQUIRED, ReasonCode.LOWEST_FARE], clauses,

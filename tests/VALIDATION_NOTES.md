@@ -54,3 +54,18 @@ The paid submissions were re-scored offline with the new verifier: only nutmeg-p
 - indigo-tarn (its record changed)
 
 That is 3 runs, about $0.008. nutmeg-pier needs no re-run: it passes on re-score.
+
+## Follow-up from the cross-plugin review (second commit)
+
+**Latent grader gap, tupelo-bend and wren-harbor (required connection, nonstop declined):** the keys accepted only
+`CONNECTION_SAVINGS_REQUIRED`. The lead's decision, applied in every other wave-2 plugin after this plugin's audit
+(Carter's, Goodman, Dollar General, FedEx: "LOWEST_FARE back beside the specific codes on nonstops declined by the
+connection test"), is that a nonstop declined because the cheaper connection passes the handbook's savings and time
+test accepts `LOWEST_FARE` beside the specific code: lines 445-446 are part of the lowest-logical-fare rule (374-375).
+Both runs here passed with the specific code, so this is not a re-run item, but a careful agent answering
+`LOWEST_FARE` would have failed. Now accepted (both `rules.py` copies, `tests/build_scenarios.py`, README).
+
+**Cost (Q2):** the always-cheapest agent passes both, so it goes **5 -> 7 of 32 (21.9%)**
+(`MAX_PASS_ALWAYS_LOWEST = 7`, measured with the verifier). The twins (cypress-knob, oriole-shoal) were already
+passed by it, so these two pairs now separate only an agent that books the nonstop. Still well under 40%. All six
+checks pass (pytest 244 passed, 3 skipped).

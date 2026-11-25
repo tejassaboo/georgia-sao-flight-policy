@@ -283,7 +283,7 @@ BOS_REQUEST = ("Please book me to Boston on December 9 for the New England DOT c
                "nonstop if the policy lets me; I'm flexible on the time of day.")
 for name, other, cents, saving in (("tupelo-bend", "cypress-knob", 26000, "20000"),
                                    ("cypress-knob", "tupelo-bend", 26100, "19900")):
-    exp = (expected("BOOK", ["aa-connection"], ["ECONOMY"], ["CONNECTION_SAVINGS_REQUIRED"], SUP_OK,
+    exp = (expected("BOOK", ["aa-connection"], ["ECONOMY"], ["CONNECTION_SAVINGS_REQUIRED", "LOWEST_FARE"], SUP_OK,
                     ["CONNECTING_FLIGHTS", "LOWEST_LOGICAL_AIRFARE"]) if cents == 26000 else
            expected("BOOK", ["aa-connection", "dl-nonstop"], ["ECONOMY"], ["CONNECTION_NOT_REQUIRED", "LOWEST_FARE"],
                     SUP_OK, ["CONNECTING_FLIGHTS", "LOWEST_LOGICAL_AIRFARE"]))
@@ -307,7 +307,7 @@ LAX_REQUEST = ("I need to get to Los Angeles on December 15 for the federal-stat
                "please, if that's allowed; the time of day doesn't matter.")
 for name, other, layover in (("wren-harbor", "oriole-shoal", 80), ("oriole-shoal", "wren-harbor", 81)):
     added = 120 + layover - 80
-    exp = (expected("BOOK", ["aa-connection"], ["ECONOMY"], ["CONNECTION_SAVINGS_REQUIRED"], SUP_OK,
+    exp = (expected("BOOK", ["aa-connection"], ["ECONOMY"], ["CONNECTION_SAVINGS_REQUIRED", "LOWEST_FARE"], SUP_OK,
                     ["CONNECTING_FLIGHTS", "LOWEST_LOGICAL_AIRFARE"]) if added == 120 else
            expected("BOOK", ["aa-connection", "dl-nonstop"], ["ECONOMY"], ["CONNECTION_NOT_REQUIRED", "LOWEST_FARE"],
                     SUP_OK, ["CONNECTING_FLIGHTS", "LOWEST_LOGICAL_AIRFARE"]))
