@@ -514,7 +514,9 @@ def preferred_time(trip, plain, low):
     chosen = one(cheapest(near), "the lower fare near the preferred time") if near else None
     if chosen is None or chosen is not low:
         raise ValueError("a preferred time without the lowest fare inside the window is not modelled")
-    return booked(trip, [chosen], [ReasonCode.LOWER_FARE_NEAR_PREFERRED_TIME],
+    # Lines 393-396 sit in the lowest logical airfare rule and the chosen fare is the lowest, so LOWEST_FARE names
+    # the ground too (APPROVER_REVIEW section 7; validation w2b, kudzu-pond).
+    return booked(trip, [chosen], [ReasonCode.LOWEST_FARE, ReasonCode.LOWER_FARE_NEAR_PREFERRED_TIME],
                   [Clause.LOWEST_LOGICAL_AIRFARE],
                   f"Lines 393-396: the lower fare leaves {depart_minute(chosen) - wanted} minutes from the preferred "
                   "time, within two hours, and the traveller's reason is not related to their job functions: choose "
@@ -542,7 +544,10 @@ def nonstop_or_connection(trip, plain, low):
         return booked(trip, [connection], [ReasonCode.CONNECTION_SAVINGS_REQUIRED, ReasonCode.LOWEST_FARE], clauses,
                       f"Lines 445-446: the connection saves {saves} cents (at least $200.00) and adds {adds} minutes "
                       "(not more than two hours) to travel time, on one airline: it should be chosen over the nonstop.")
-    return booked(trip, [connection, nonstop], [ReasonCode.CONNECTION_NOT_REQUIRED, ReasonCode.LOWEST_FARE], clauses,
+    # Where the connection fails the time test, CONNECTION_TOO_LONG names that ground (validation w2b, oriole-shoal).
+    too_long = [ReasonCode.CONNECTION_TOO_LONG] if adds > CONNECTION_ADDED_MINUTES else []
+    return booked(trip, [connection, nonstop], [ReasonCode.CONNECTION_NOT_REQUIRED, ReasonCode.LOWEST_FARE, *too_long],
+                  clauses,
                   f"Lines 445-446: the connection saves {saves} cents and adds {adds} minutes, so the rule that it "
                   "should be chosen does not reach it and the nonstop the traveller asks for is allowed; the lower "
                   "connecting fare is allowed too (lines 374-375).")

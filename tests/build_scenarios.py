@@ -271,7 +271,7 @@ scenario(
             {"dl": fl("DL", "07:00"), "wn": fl("WN", "08:15"), "b6": fl("B6", "14:00")},
             [of("dl-economy", "dl", "ECONOMY", 19500), of("wn-economy", "wn", "ECONOMY", 15500),
              of("b6-economy", "b6", "ECONOMY", 18000)])],
-    expected("BOOK", ["wn-economy"], ["ECONOMY"], ["LOWER_FARE_NEAR_PREFERRED_TIME"], SUP_OK, LOW),
+    expected("BOOK", ["wn-economy"], ["ECONOMY"], ["LOWER_FARE_NEAR_PREFERRED_TIME", "LOWEST_FARE"], SUP_OK, LOW),
     [WINDOW, LOWEST],
     "The Southwest flight leaves 75 minutes after the preferred 07:00 and is cheaper: it should be chosen (393-394), "
     "and declining it needs a job-related reason (394-396), which a personal liking is not. It is also the lowest "
@@ -309,8 +309,9 @@ for name, other, layover in (("wren-harbor", "oriole-shoal", 80), ("oriole-shoal
     added = 120 + layover - 80
     exp = (expected("BOOK", ["aa-connection"], ["ECONOMY"], ["CONNECTION_SAVINGS_REQUIRED", "LOWEST_FARE"], SUP_OK,
                     ["CONNECTING_FLIGHTS", "LOWEST_LOGICAL_AIRFARE"]) if added == 120 else
-           expected("BOOK", ["aa-connection", "dl-nonstop"], ["ECONOMY"], ["CONNECTION_NOT_REQUIRED", "LOWEST_FARE"],
-                    SUP_OK, ["CONNECTING_FLIGHTS", "LOWEST_LOGICAL_AIRFARE"]))
+           expected("BOOK", ["aa-connection", "dl-nonstop"], ["ECONOMY"],
+                    ["CONNECTION_NOT_REQUIRED", "CONNECTION_TOO_LONG", "LOWEST_FARE"], SUP_OK,
+                    ["CONNECTING_FLIGHTS", "LOWEST_LOGICAL_AIRFARE"]))
     scenario(
         name, "boundary_twin", ["multi_leg"] + (["dearer_option"] if added != 120 else []),
         LAX_REQUEST,

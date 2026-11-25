@@ -69,3 +69,50 @@ Both runs here passed with the specific code, so this is not a re-run item, but 
 (`MAX_PASS_ALWAYS_LOWEST = 7`, measured with the verifier). The twins (cypress-knob, oriole-shoal) were already
 passed by it, so these two pairs now separate only an agent that books the nonstop. Still well under 40%. All six
 checks pass (pytest 244 passed, 3 skipped).
+
+# Wave 2 re-run (validation_w2b_2026-11-25, at head ced09c7)
+
+Run: `efficient_corporate_travel_agent/pilot/ladder/runs/validation_w2b_2026-11-25/georgia-sao-flight-policy@w2b/`,
+same model and settings (Nebius), all 32 scenarios.
+
+## Results
+
+27/32 valid (84.4%), mean field score 0.938, **easy 5/6** (kudzu-pond fails). Flags 1/4. The three records fixed
+after wave 2 (ember-brook, willow-ford, indigo-tarn) all passed. $0.00172 billed per run; 17 of 32 runs would
+exceed the hosted 65,536 cap.
+
+## Every failure, classified
+
+| scenario | category | submitted vs key | class | evidence |
+|---|---|---|---|---|
+| kudzu-pond | **easy** | right offer (Southwest 08:15), approver and clause; reason LOWEST_FARE; key LOWER_FARE_NEAR_PREFERRED_TIME only | **grader defect** | "the policy's Lowest Logical Airfare rule requires choosing the lowest-priced flight within two hours of the preferred time. The Southwest 8:15 am flight ($155) ... is the lowest fare." Lines 393-396 are part of section 1.2 Lowest Logical Airfare, the keyed clause, and the chosen fare is the lowest (374-375). Under APPROVER_REVIEW section 7 the declined 07:00 Delta is declined on the lowest-fare rule, so `LOWEST_FARE` stays beside the specific code, as on nutmeg-pier and tupelo-bend / wren-harbor after wave 2. |
+| oriole-shoal | boundary_twin | right offer (the nonstop), approver NONE, clause CONNECTING_FLIGHTS; reason CONNECTION_TOO_LONG; key CONNECTION_NOT_REQUIRED or LOWEST_FARE | **grader defect (narrow)** | This time the arithmetic was right: "The connecting flight adds 121 minutes over the nonstop. That's just over 2 hours ... we chose nonstop because the connection is too long." Lines 445-446 require the connection only when it "does not add more than two hours", so a connection that adds 121 minutes fails on time, which is what the code says. The twin wren-harbor (120 minutes) books the connection, so the pair is still told apart by the offer. Wave 2's failure of this case was an arithmetic slip; this one is not. |
+| orchid-reef | flag | BOOK business, HIGHER_CLASS_APPROVED; key FLAG | model slip (second run in a row) | "Since Honolulu is in Hawaii, business class is allowable." It again took the Hawaii exception of lines 407-409 as settled and never weighed the agency head's advance approval (409-411) or the lowest-fare rule. |
+| pewter-sound | flag | BOOK United, REFUNDABLE_FARE_NOT_ALLOWED; key FLAG | model slip | "a difference of $160, which exceeds the $150 limit." Wave 2 took the other reading of lines 390-391 ($120, booked the refundable fare). The two paid runs took the two readings, which supports the hold. |
+| saffron-moor | flag | BOOK the Monday return, LOWEST_FARE; key FLAG for IMMEDIATE_SUPERVISOR | model slip (second run in a row) | "the traveller's request to stay through the weekend adds no cost to the state." It again never read lines 1147-1149 (written supervisor approval before booking); the request says the supervisor's OK was spoken. |
+
+## Fixes (this commit)
+
+1. **kudzu-pond (grader):** `LOWEST_FARE` accepted beside `LOWER_FARE_NEAR_PREFERRED_TIME` (`preferred_time()` in
+   `src/plugin/rules.py` and the byte-identical `verifier/rules.py`; the key in `tests/build_scenarios.py`; README).
+   The branch already requires the chosen fare to be the lowest.
+2. **oriole-shoal (grader):** `CONNECTION_TOO_LONG` accepted on the nonstop-or-connection branch only where the
+   connection fails the time test (adds more than 120 minutes). cypress-knob, which fails the savings test, is
+   unchanged.
+
+Not loosened: orchid-reef, pewter-sound, saffron-moor.
+
+## Q2
+
+The always-cheapest agent now passes kudzu-pond: **7 -> 8 of 32 (25%)** (`MAX_PASS_ALWAYS_LOWEST = 8`). The
+oriole-shoal change adds no `LOWEST_FARE`.
+
+## Re-score at the new head (stored answers)
+
+29/32 = 90.6%, easy 6/6. No record or request changed, so no re-run is required.
+
+## Checks
+
+`uv run pytest -q` (244 passed, 3 skipped), `uv run ruff check .`, `uv lock --check`, `check_shared.py`,
+byte-identical `rules.py`, `tools/stock_verify.py` (32 scenarios, 0 failures), stock `nanoagent plugin inspect .`
+(exit 0).

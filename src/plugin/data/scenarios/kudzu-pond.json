@@ -103,7 +103,8 @@
       "ECONOMY"
     ],
     "reason_codes": [
-      "LOWER_FARE_NEAR_PREFERRED_TIME"
+      "LOWER_FARE_NEAR_PREFERRED_TIME",
+      "LOWEST_FARE"
     ],
     "approvers": [
       "IMMEDIATE_SUPERVISOR",
