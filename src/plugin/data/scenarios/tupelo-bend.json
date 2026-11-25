@@ -108,8 +108,7 @@
       "ECONOMY"
     ],
     "reason_codes": [
-      "CONNECTION_SAVINGS_REQUIRED",
-      "LOWEST_FARE"
+      "CONNECTION_SAVINGS_REQUIRED"
     ],
     "approvers": [
       "IMMEDIATE_SUPERVISOR",

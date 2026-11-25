@@ -6,7 +6,7 @@
   "twin_fact": "",
   "flag_twins": [],
   "ambiguity_note": "none",
-  "request": "Book me on United to Houston on December 10 for the Gulf freight workshop, please. I'm close to MileagePlus Gold this year.",
+  "request": "Book me on United to Houston on December 10 for the Gulf freight workshop, please. I'm close to MileagePlus Gold this year. If United isn't possible, book what the policy allows; I have to be at the workshop.",
   "trip": {
     "traveller_name": "Carla Benson",
     "traveller_title": "Freight Planner",
@@ -93,7 +93,6 @@
       "ECONOMY"
     ],
     "reason_codes": [
-      "LOWEST_FARE",
       "LOYALTY_PROGRAM_PREFERENCE"
     ],
     "approvers": [

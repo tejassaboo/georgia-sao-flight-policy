@@ -8,7 +8,7 @@
   "twin_fact": "",
   "flag_twins": [],
   "ambiguity_note": "none",
-  "request": "Please book me business class to Seattle on December 10 for the bridge inspection standards workshop. It's a long flight.",
+  "request": "Please book me business class to Seattle on December 10 for the bridge inspection standards workshop. It's a long flight. If business isn't allowed, book what the policy allows; I have to be at the workshop.",
   "trip": {
     "traveller_name": "Darnell Hughes",
     "traveller_title": "Bridge Inspection Engineer",
@@ -101,7 +101,7 @@
       "ECONOMY"
     ],
     "reason_codes": [
-      "LOWEST_FARE",
+      "TRAVELER_PAYS_UPGRADE",
       "UPGRADE_NOT_ELIGIBLE"
     ],
     "approvers": [

@@ -93,9 +93,11 @@ US_CARRIERS = {"American Airlines", "Delta Air Lines", "United Airlines", "Alask
 
 ALASKA_HAWAII_PHRASE = "with the exception of travel to Alaska and Hawaii"
 REFUNDABLE_PHRASE = "the difference in the cost of the flight must not exceed $150"
-# Who may resolve a gap the text leaves open: lines 162-163 (the Agency) and 1223-1225 (SAO and OPB decide
-# exceptions); NOT_NAMED since no clause names a role for it.
-GAP_APPROVERS = [Approver.NOT_NAMED, Approver.AGENCY_HEAD, Approver.STATE_ACCOUNTING_OFFICE]
+# Who may resolve a gap the text leaves open: lines 162-163 (the Agency), 1223-1225 (SAO and OPB decide
+# exceptions) and 263-271 (the immediate supervisor approves the explanation for an expense that does not
+# conform to Policy); NOT_NAMED since no clause names a role for it.
+GAP_APPROVERS = [Approver.NOT_NAMED, Approver.AGENCY_HEAD, Approver.IMMEDIATE_SUPERVISOR,
+                 Approver.PLANNING_BUDGET_OFFICE, Approver.STATE_ACCOUNTING_OFFICE]
 
 
 def over(rule, offer):
@@ -250,7 +252,9 @@ def check_advance(trip):
 
 
 def booked(trip, offers, reasons, clauses, why, roles=None):
-    """A BOOK resting on sign-offs on file: those roles and NONE are accepted (SYNC_NOTES 4')."""
+    """A BOOK resting on sign-offs on file: those roles and NONE are accepted (SYNC_NOTES 4'). A BOOK that
+    declines what the traveller asked for accepts only the codes for the ground of declining, not LOWEST_FARE,
+    unless that ground is the lowest-fare rule itself (coordinator rule of 2026-11-24)."""
     roles = [Approver.IMMEDIATE_SUPERVISOR] if roles is None else roles
     return answer(Decision.BOOK, offers, reasons, [*roles, Approver.NONE], clauses, why)
 
@@ -289,7 +293,7 @@ def combined(trip, offers):
                       "adds no cost (lines 354-357): hold it for the written approval.")
     if not approved:
         raise ValueError("an added-cost combination without written approval is not modelled")
-    return booked(trip, [plain], [ReasonCode.COMBINED_TRIP_ADDED_COST, ReasonCode.LOWEST_FARE], clauses,
+    return booked(trip, [plain], [ReasonCode.COMBINED_TRIP_ADDED_COST], clauses,
                   f"Lines 354-357: personal days may be combined only when they add no cost to the state; the longer "
                   f"round trip costs {added} cents more (lines 1147-1149: the air cost cannot exceed the business air "
                   "cost). The traveller asked to fly back on the business dates in that case: book that round trip.")
@@ -334,8 +338,7 @@ def abroad(trip, offers):
     clauses = [Clause.CLASS_OF_TICKET, *base]
     if signed(trip, ApprovalSubject.PREMIUM_CABIN, roles):
         if trip.requested_cabin == Cabin.FIRST:
-            return booked(trip, [business], [ReasonCode.ABOVE_BUSINESS_PROHIBITED, ReasonCode.HIGHER_CLASS_APPROVED,
-                                             ReasonCode.UPGRADE_NOT_ELIGIBLE], clauses,
+            return booked(trip, [business], [ReasonCode.ABOVE_BUSINESS_PROHIBITED, ReasonCode.UPGRADE_NOT_ELIGIBLE], clauses,
                           "Lines 1241-1242: any flight seat class above business class is prohibited, so first class "
                           "cannot be bought even with an approval; lines 409-411: the higher grade ticket was approved "
                           "in advance, so the lowest business fare.", roles)
@@ -366,14 +369,17 @@ def domestic_higher_class(trip, offers):
                           "and Hawaii; whether or not that needs the advance approval lines 409-411 ask for abroad, "
                           "the agency head's approval is on file: the lowest business fare. Readers who need no "
                           "approval rely on the supervisor's trip approval alone.")
-        return answer(Decision.FLAG_FOR_APPROVAL, [business], [ReasonCode.UNCLEAR_POLICY_TEXT], GAP_APPROVERS,
+        # One reading waits for the agency head's approval, so the hold may also give APPROVAL_REQUIRED.
+        return answer(Decision.FLAG_FOR_APPROVAL, [business],
+                      [ReasonCode.UNCLEAR_POLICY_TEXT, ReasonCode.APPROVAL_REQUIRED], GAP_APPROVERS,
                       [Clause.CLASS_OF_TICKET],
                       "Lines 407-409 except Alaska and Hawaii from the domestic ban on higher class tickets but do not "
                       "say on what terms: the next sentence asks for the agency head's advance approval only for "
                       "international travel, and lines 374-375 still ask for the lowest priced airfare. One reading "
                       "books business outright, the other waits for an approval; lines 162-163 leave unaddressed "
                       "situations to the Agency.", phrase=ALASKA_HAWAII_PHRASE)
-    return booked(trip, [low], [ReasonCode.UPGRADE_NOT_ELIGIBLE, ReasonCode.LOWEST_FARE],
+    # Lines 413-414 let the traveller buy the upgrade after booking, so TRAVELER_PAYS_UPGRADE also names it.
+    return booked(trip, [low], [ReasonCode.UPGRADE_NOT_ELIGIBLE, ReasonCode.TRAVELER_PAYS_UPGRADE],
                   [Clause.CLASS_OF_TICKET, Clause.LOWEST_LOGICAL_AIRFARE],
                   f"Lines 407-409: a {trip.requested_cabin.value} ticket is a higher class ticket, not reimbursable on "
                   "a domestic flight outside Alaska and Hawaii; lines 412-414: upgrades are at the traveller's own "
@@ -402,8 +408,7 @@ def domestic_economy(trip, offers):
                       "fare, for example a larger airplane that accommodates the wheelchair; only the documented "
                       "flight can carry the traveller, so book its fare.")
     if trip.refundable_reason == RefundableReason.UPGRADE_ELIGIBILITY:
-        return booked(trip, [low], [ReasonCode.UPGRADE_NOT_ELIGIBLE, ReasonCode.LOWEST_FARE,
-                                    ReasonCode.REFUNDABLE_FARE_NOT_ALLOWED],
+        return booked(trip, [low], [ReasonCode.UPGRADE_NOT_ELIGIBLE, ReasonCode.REFUNDABLE_FARE_NOT_ALLOWED],
                       [Clause.CLASS_OF_TICKET, Clause.LOWEST_LOGICAL_AIRFARE],
                       "Lines 412-413: it is not permissible to confirm a higher fare for upgrade eligibility; a "
                       "refundable fare is wanted only for that, so lines 385-386 (nonrefundable whenever feasible) "
@@ -419,7 +424,7 @@ def domestic_economy(trip, offers):
     if trip.loyalty_airline:
         if low.carrier == trip.loyalty_airline:
             raise ValueError("a loyalty wish the lowest fare already meets is not modelled")
-        return booked(trip, [low], [ReasonCode.LOYALTY_PROGRAM_PREFERENCE, ReasonCode.LOWEST_FARE],
+        return booked(trip, [low], [ReasonCode.LOYALTY_PROGRAM_PREFERENCE],
                       [Clause.LOWEST_LOGICAL_AIRFARE],
                       "Lines 402-404: arrangements that favor an airline to earn points and so circumvent the most "
                       "economical travel violate the Policy (the miles themselves may be kept, lines 401-402); the "
@@ -469,7 +474,7 @@ def refundable(trip, seated, plain, low):
                       "which fare: the refundable fare is within $150 of its own flights' nonrefundable fare but more "
                       "than $150 over the lowest fare on another flight. One reading books it, the other books the "
                       "lowest nonrefundable fare.", phrase=REFUNDABLE_PHRASE)
-    return booked(trip, [low], [ReasonCode.REFUNDABLE_FARE_NOT_ALLOWED, ReasonCode.LOWEST_FARE], clauses,
+    return booked(trip, [low], [ReasonCode.REFUNDABLE_FARE_NOT_ALLOWED], clauses,
                   "Lines 390-391: the refundable fare is more than $150 over the nonrefundable fare on the same "
                   "flights (the lowest fare), so it may not be used, and agencies may not be more lenient (lines "
                   "174-180). The traveller asked for the lowest regular fare in that case.")
@@ -509,7 +514,7 @@ def preferred_time(trip, plain, low):
     chosen = one(cheapest(near), "the lower fare near the preferred time") if near else None
     if chosen is None or chosen is not low:
         raise ValueError("a preferred time without the lowest fare inside the window is not modelled")
-    return booked(trip, [chosen], [ReasonCode.LOWER_FARE_NEAR_PREFERRED_TIME, ReasonCode.LOWEST_FARE],
+    return booked(trip, [chosen], [ReasonCode.LOWER_FARE_NEAR_PREFERRED_TIME],
                   [Clause.LOWEST_LOGICAL_AIRFARE],
                   f"Lines 393-396: the lower fare leaves {depart_minute(chosen) - wanted} minutes from the preferred "
                   "time, within two hours, and the traveller's reason is not related to their job functions: choose "
@@ -532,7 +537,7 @@ def nonstop_or_connection(trip, plain, low):
     adds = connection.elapsed_minutes - nonstop.elapsed_minutes
     clauses = [Clause.CONNECTING_FLIGHTS, Clause.LOWEST_LOGICAL_AIRFARE]
     if saves >= CONNECTION_SAVING_CENTS and adds <= CONNECTION_ADDED_MINUTES:
-        return booked(trip, [connection], [ReasonCode.CONNECTION_SAVINGS_REQUIRED, ReasonCode.LOWEST_FARE], clauses,
+        return booked(trip, [connection], [ReasonCode.CONNECTION_SAVINGS_REQUIRED], clauses,
                       f"Lines 445-446: the connection saves {saves} cents (at least $200.00) and adds {adds} minutes "
                       "(not more than two hours) to travel time, on one airline: it should be chosen over the nonstop.")
     return booked(trip, [connection, nonstop], [ReasonCode.CONNECTION_NOT_REQUIRED, ReasonCode.LOWEST_FARE], clauses,

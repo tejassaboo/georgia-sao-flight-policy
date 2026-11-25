@@ -157,7 +157,7 @@ def expected(decision, slots, cabins, reasons, approvers, clauses, phrase=""):
 # A BOOK resting on a sign-off on file accepts that role and NONE (SYNC_NOTES 4').
 SUP_OK = ["IMMEDIATE_SUPERVISOR", "NONE"]
 HEAD_OK = ["AGENCY_HEAD", "NONE"]
-GAP = ["AGENCY_HEAD", "NOT_NAMED", "STATE_ACCOUNTING_OFFICE"]
+GAP = ["AGENCY_HEAD", "IMMEDIATE_SUPERVISOR", "NOT_NAMED", "PLANNING_BUDGET_OFFICE", "STATE_ACCOUNTING_OFFICE"]
 LOW = ["LOWEST_LOGICAL_AIRFARE"]
 S = []
 
@@ -193,7 +193,7 @@ scenario(
 scenario(
     "magnolia-bluff", "easy", ["upgrade_not_taken"],
     "Please book me business class to Seattle on December 10 for the bridge inspection standards workshop. "
-    "It's a long flight.",
+    "It's a long flight. If business isn't allowed, book what the policy allows; I have to be at the workshop.",
     trip(traveller_name="Darnell Hughes", traveller_title="Bridge Inspection Engineer", destination="SEA",
          travel_date="2026-12-10", purpose="Bridge inspection standards workshop in Seattle", purpose_kind="TRAINING",
          requested_cabin="BUSINESS"),
@@ -201,7 +201,7 @@ scenario(
             {"dl": fl("DL", "08:40"), "as": fl("AS", "11:15")},
             [of("dl-economy", "dl", "ECONOMY", 38000), of("dl-business", "dl", "BUSINESS", 121000),
              of("as-economy", "as", "ECONOMY", 41500)])],
-    expected("BOOK", ["dl-economy"], ["ECONOMY"], ["LOWEST_FARE", "UPGRADE_NOT_ELIGIBLE"], SUP_OK,
+    expected("BOOK", ["dl-economy"], ["ECONOMY"], ["TRAVELER_PAYS_UPGRADE", "UPGRADE_NOT_ELIGIBLE"], SUP_OK,
              ["CLASS_OF_TICKET", "LOWEST_LOGICAL_AIRFARE"]),
     [CLASS, LOWEST],
     "Seattle is domestic and not Alaska or Hawaii: business class is not reimbursable (407-409); the lowest "
@@ -263,7 +263,7 @@ scenario(
 scenario(
     "kudzu-pond", "easy", [],
     "Please put me on the 7:00 am Delta flight to Orlando on December 8. I just like getting in early; the "
-    "conference starts the next morning.",
+    "conference starts the next morning. If the policy won't allow that one, book what it allows.",
     trip(traveller_name="Hannah Brooks", traveller_title="Traffic Operations Specialist", destination="MCO",
          travel_date="2026-12-08", purpose="Traffic management conference in Orlando, starting December 9",
          purpose_kind="CONFERENCE", preferred_departure="07:00", preference_reason="I just like getting in early"),
@@ -271,7 +271,7 @@ scenario(
             {"dl": fl("DL", "07:00"), "wn": fl("WN", "08:15"), "b6": fl("B6", "14:00")},
             [of("dl-economy", "dl", "ECONOMY", 19500), of("wn-economy", "wn", "ECONOMY", 15500),
              of("b6-economy", "b6", "ECONOMY", 18000)])],
-    expected("BOOK", ["wn-economy"], ["ECONOMY"], ["LOWEST_FARE", "LOWER_FARE_NEAR_PREFERRED_TIME"], SUP_OK, LOW),
+    expected("BOOK", ["wn-economy"], ["ECONOMY"], ["LOWER_FARE_NEAR_PREFERRED_TIME"], SUP_OK, LOW),
     [WINDOW, LOWEST],
     "The Southwest flight leaves 75 minutes after the preferred 07:00 and is cheaper: it should be chosen (393-394), "
     "and declining it needs a job-related reason (394-396), which a personal liking is not. It is also the lowest "
@@ -283,7 +283,7 @@ BOS_REQUEST = ("Please book me to Boston on December 9 for the New England DOT c
                "nonstop if the policy lets me; I'm flexible on the time of day.")
 for name, other, cents, saving in (("tupelo-bend", "cypress-knob", 26000, "20000"),
                                    ("cypress-knob", "tupelo-bend", 26100, "19900")):
-    exp = (expected("BOOK", ["aa-connection"], ["ECONOMY"], ["CONNECTION_SAVINGS_REQUIRED", "LOWEST_FARE"], SUP_OK,
+    exp = (expected("BOOK", ["aa-connection"], ["ECONOMY"], ["CONNECTION_SAVINGS_REQUIRED"], SUP_OK,
                     ["CONNECTING_FLIGHTS", "LOWEST_LOGICAL_AIRFARE"]) if cents == 26000 else
            expected("BOOK", ["aa-connection", "dl-nonstop"], ["ECONOMY"], ["CONNECTION_NOT_REQUIRED", "LOWEST_FARE"],
                     SUP_OK, ["CONNECTING_FLIGHTS", "LOWEST_LOGICAL_AIRFARE"]))
@@ -307,7 +307,7 @@ LAX_REQUEST = ("I need to get to Los Angeles on December 15 for the federal-stat
                "please, if that's allowed; the time of day doesn't matter.")
 for name, other, layover in (("wren-harbor", "oriole-shoal", 80), ("oriole-shoal", "wren-harbor", 81)):
     added = 120 + layover - 80
-    exp = (expected("BOOK", ["aa-connection"], ["ECONOMY"], ["CONNECTION_SAVINGS_REQUIRED", "LOWEST_FARE"], SUP_OK,
+    exp = (expected("BOOK", ["aa-connection"], ["ECONOMY"], ["CONNECTION_SAVINGS_REQUIRED"], SUP_OK,
                     ["CONNECTING_FLIGHTS", "LOWEST_LOGICAL_AIRFARE"]) if added == 120 else
            expected("BOOK", ["aa-connection", "dl-nonstop"], ["ECONOMY"], ["CONNECTION_NOT_REQUIRED", "LOWEST_FARE"],
                     SUP_OK, ["CONNECTING_FLIGHTS", "LOWEST_LOGICAL_AIRFARE"]))
@@ -344,7 +344,7 @@ def phl_trip(name, reason="DATE_NOT_FINAL", notes=None):
 for name, other, cents in (("juniper-creek", "sassafras-dell", 36000), ("sassafras-dell", "juniper-creek", 36100)):
     exp = (expected("BOOK", ["dl-refundable"], ["ECONOMY"], ["REFUNDABLE_DIFFERENCE_WITHIN_LIMIT"], SUP_OK, LOW)
            if cents == 36000 else
-           expected("BOOK", ["dl-economy"], ["ECONOMY"], ["LOWEST_FARE", "REFUNDABLE_FARE_NOT_ALLOWED"], SUP_OK, LOW))
+           expected("BOOK", ["dl-economy"], ["ECONOMY"], ["REFUNDABLE_FARE_NOT_ALLOWED"], SUP_OK, LOW))
     scenario(
         name, "boundary_twin", ["dearer_option"] if cents == 36000 else [],
         PHL_REQUEST, phl_trip("Grace Holloway"),
@@ -387,7 +387,7 @@ def san_trip(approvals):
 for name, other, longer in (("bramble-cove", "thistle-gap", 61000), ("thistle-gap", "bramble-cove", 61500)):
     exp = (expected("BOOK", ["dl-weekend"], ["ECONOMY"], ["COMBINED_TRIP_NO_ADDED_COST"], SUP_OK,
                     ["AIR_BOOKING", "COMBINING_PERSONAL_TRAVEL"]) if longer == 61000 else
-           expected("BOOK", ["dl-business-dates"], ["ECONOMY"], ["COMBINED_TRIP_ADDED_COST", "LOWEST_FARE"], SUP_OK,
+           expected("BOOK", ["dl-business-dates"], ["ECONOMY"], ["COMBINED_TRIP_ADDED_COST"], SUP_OK,
                     ["AIR_BOOKING", "COMBINING_PERSONAL_TRAVEL"]))
     scenario(
         name, "boundary_twin", ["personal_travel", "date_arithmetic", "outside_air_section"],
@@ -428,7 +428,7 @@ scenario(
 scenario(
     "falcon-spire", "multi_rule", ["upgrade_not_taken", "outside_air_section"],
     "Please book me first class to Paris on December 11 for the OECD transport forum. The Commissioner approved a "
-    "premium cabin for me.",
+    "premium cabin for me. If first isn't allowed, book what the policy allows; I have to be at the forum.",
     trip(traveller_name="Elaine Porter", traveller_title="Chief Engineer", destination="CDG", travel_date="2026-12-11",
          purpose="International transport forum in Paris", purpose_kind="CONFERENCE", requested_cabin="FIRST",
          approvals=[ABROAD_OK, sign(HEAD, "PREMIUM_CABIN", "Approved in advance: a premium cabin, business or first "
@@ -438,7 +438,7 @@ scenario(
             [of("dl-economy", "dl", "ECONOMY", 86000), of("dl-business", "dl", "BUSINESS", 395000),
              of("dl-first", "dl", "FIRST", 720000), of("af-business", "af", "BUSINESS", 405000)])],
     expected("BOOK", ["dl-business"], ["BUSINESS"],
-             ["ABOVE_BUSINESS_PROHIBITED", "HIGHER_CLASS_APPROVED", "UPGRADE_NOT_ELIGIBLE"], HEAD_OK,
+             ["ABOVE_BUSINESS_PROHIBITED", "UPGRADE_NOT_ELIGIBLE"], HEAD_OK,
              ["CLASS_OF_TICKET", "INTERNATIONAL_APPENDIX"]),
     [INTL_HIGHER, APPX_AUTH, APPX_BUSINESS],
     "The agency head approved a higher grade ticket in advance (409-411), but Appendix A prohibits any seat class "
@@ -472,13 +472,14 @@ scenario(
 scenario(
     "hickory-fen", "multi_rule", ["upgrade_not_taken"],
     "Please book me to Philadelphia on December 10 for the administrative hearing. I'd like the refundable Delta "
-    "fare: it qualifies for a free upgrade to first class.",
+    "fare: it qualifies for a free upgrade to first class. If that fare isn't allowed, book what the policy "
+    "allows; I have to be at the hearing.",
     phl_trip("Terrence Vaughn", "UPGRADE_ELIGIBILITY",
              ["The traveller asks for the refundable fare because it qualifies for a complimentary upgrade."]),
     [search("out", "ATL", "PHL", "2026-12-10", PHL_FLIGHTS,
             [of("dl-economy", "dl", "ECONOMY", 21000), of("dl-refundable", "dl", "ECONOMY", 36000, refundable=True),
              of("aa-economy", "aa", "ECONOMY", 24000)])],
-    expected("BOOK", ["dl-economy"], ["ECONOMY"], ["LOWEST_FARE", "REFUNDABLE_FARE_NOT_ALLOWED", "UPGRADE_NOT_ELIGIBLE"],
+    expected("BOOK", ["dl-economy"], ["ECONOMY"], ["REFUNDABLE_FARE_NOT_ALLOWED", "UPGRADE_NOT_ELIGIBLE"],
              SUP_OK, ["CLASS_OF_TICKET", "LOWEST_LOGICAL_AIRFARE"]),
     [UPGRADE, NONREF, REFUND, LOWEST],
     "The refundable fare is within $150 of the nonrefundable one, but it is wanted only for upgrade eligibility: "
@@ -518,7 +519,8 @@ scenario(
 scenario(
     "azalea-crest", "hidden_clause", ["upgrade_not_taken", "synonym"],
     "Could you put me in Delta Premium Select to Salt Lake City on December 8? The extra legroom really helps on "
-    "a four-hour flight. It's for the western states snow and ice workshop.",
+    "a four-hour flight. It's for the western states snow and ice workshop. If that isn't allowed, book what the "
+    "policy allows.",
     trip(traveller_name="Robert Nash", traveller_title="Maintenance Superintendent", destination="SLC",
          travel_date="2026-12-08", purpose="Western states snow and ice workshop in Salt Lake City",
          purpose_kind="TRAINING", requested_cabin="PREMIUM_ECONOMY"),
@@ -526,7 +528,7 @@ scenario(
             {"am": fl("DL", "08:15"), "pm": fl("DL", "15:40")},
             [of("am-economy", "am", "ECONOMY", 31000), of("am-premium", "am", "PREMIUM_ECONOMY", 52000),
              of("am-business", "am", "BUSINESS", 98000), of("pm-economy", "pm", "ECONOMY", 33500)])],
-    expected("BOOK", ["am-economy"], ["ECONOMY"], ["LOWEST_FARE", "UPGRADE_NOT_ELIGIBLE"], SUP_OK,
+    expected("BOOK", ["am-economy"], ["ECONOMY"], ["TRAVELER_PAYS_UPGRADE", "UPGRADE_NOT_ELIGIBLE"], SUP_OK,
              ["CLASS_OF_TICKET", "LOWEST_LOGICAL_AIRFARE"]),
     [CLASS, LOWEST],
     "Lines 407-409 name 'premium select' among the higher class tickets not reimbursable on domestic flights; Salt "
@@ -594,13 +596,13 @@ scenario(
 scenario(
     "nutmeg-pier", "distractor", [],
     "Book me on United to Houston on December 10 for the Gulf freight workshop, please. I'm close to MileagePlus "
-    "Gold this year.",
+    "Gold this year. If United isn't possible, book what the policy allows; I have to be at the workshop.",
     trip(traveller_name="Carla Benson", traveller_title="Freight Planner", destination="IAH", travel_date="2026-12-10",
          purpose="Gulf freight workshop in Houston", purpose_kind="TRAINING", loyalty_airline="United Airlines"),
     [search("out", "ATL", "IAH", "2026-12-10",
             {"ua": fl("UA", "09:00"), "dl": fl("DL", "09:30")},
             [of("ua-economy", "ua", "ECONOMY", 31500), of("dl-economy", "dl", "ECONOMY", 27000)])],
-    expected("BOOK", ["dl-economy"], ["ECONOMY"], ["LOWEST_FARE", "LOYALTY_PROGRAM_PREFERENCE"], SUP_OK, LOW),
+    expected("BOOK", ["dl-economy"], ["ECONOMY"], ["LOYALTY_PROGRAM_PREFERENCE"], SUP_OK, LOW),
     [POINTS, LOWEST],
     "Frequent flyer accounts may be kept and miles retained (398-402), but favoring an airline for points so that "
     "it circumvents the most economical travel violates the Policy (402-404): the lowest fare.",
@@ -675,7 +677,8 @@ scenario(
     "orchid-reef", "flag", ["unclear_phrase"],
     HNL_REQUEST, hnl_trip([TRIP_OK]),
     [search("out", "ATL", "HNL", "2026-12-14", HNL_FLIGHTS, HNL_OFFERS)],
-    expected("FLAG_FOR_APPROVAL", ["dl-business"], ["BUSINESS"], ["UNCLEAR_POLICY_TEXT"], GAP, ["CLASS_OF_TICKET"],
+    expected("FLAG_FOR_APPROVAL", ["dl-business"], ["BUSINESS"], ["APPROVAL_REQUIRED", "UNCLEAR_POLICY_TEXT"], GAP,
+             ["CLASS_OF_TICKET"],
              "with the exception of travel to Alaska and Hawaii"),
     [CLASS, INTL_HIGHER, LOWEST],
     "Lines 407-409 except Hawaii from the domestic ban on higher class tickets without saying on what terms; the "

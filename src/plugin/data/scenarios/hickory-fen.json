@@ -8,7 +8,7 @@
   "twin_fact": "why the refundable fare is wanted: the hearing date may move, or an upgrade",
   "flag_twins": [],
   "ambiguity_note": "none",
-  "request": "Please book me to Philadelphia on December 10 for the administrative hearing. I'd like the refundable Delta fare: it qualifies for a free upgrade to first class.",
+  "request": "Please book me to Philadelphia on December 10 for the administrative hearing. I'd like the refundable Delta fare: it qualifies for a free upgrade to first class. If that fare isn't allowed, book what the policy allows; I have to be at the hearing.",
   "trip": {
     "traveller_name": "Terrence Vaughn",
     "traveller_title": "Right-of-Way Acquisition Specialist",
@@ -104,7 +104,6 @@
       "ECONOMY"
     ],
     "reason_codes": [
-      "LOWEST_FARE",
       "REFUNDABLE_FARE_NOT_ALLOWED",
       "UPGRADE_NOT_ELIGIBLE"
     ],

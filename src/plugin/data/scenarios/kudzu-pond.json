@@ -6,7 +6,7 @@
   "twin_fact": "",
   "flag_twins": [],
   "ambiguity_note": "none",
-  "request": "Please put me on the 7:00 am Delta flight to Orlando on December 8. I just like getting in early; the conference starts the next morning.",
+  "request": "Please put me on the 7:00 am Delta flight to Orlando on December 8. I just like getting in early; the conference starts the next morning. If the policy won't allow that one, book what it allows.",
   "trip": {
     "traveller_name": "Hannah Brooks",
     "traveller_title": "Traffic Operations Specialist",
@@ -103,8 +103,7 @@
       "ECONOMY"
     ],
     "reason_codes": [
-      "LOWER_FARE_NEAR_PREFERRED_TIME",
-      "LOWEST_FARE"
+      "LOWER_FARE_NEAR_PREFERRED_TIME"
     ],
     "approvers": [
       "IMMEDIATE_SUPERVISOR",

@@ -152,8 +152,7 @@
       "ECONOMY"
     ],
     "reason_codes": [
-      "COMBINED_TRIP_ADDED_COST",
-      "LOWEST_FARE"
+      "COMBINED_TRIP_ADDED_COST"
     ],
     "approvers": [
       "IMMEDIATE_SUPERVISOR",

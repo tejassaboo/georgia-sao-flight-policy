@@ -119,11 +119,14 @@
       "BUSINESS"
     ],
     "reason_codes": [
+      "APPROVAL_REQUIRED",
       "UNCLEAR_POLICY_TEXT"
     ],
     "approvers": [
       "AGENCY_HEAD",
+      "IMMEDIATE_SUPERVISOR",
       "NOT_NAMED",
+      "PLANNING_BUDGET_OFFICE",
       "STATE_ACCOUNTING_OFFICE"
     ],
     "clauses": [

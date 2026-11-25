@@ -9,7 +9,7 @@
   "twin_fact": "",
   "flag_twins": [],
   "ambiguity_note": "none",
-  "request": "Could you put me in Delta Premium Select to Salt Lake City on December 8? The extra legroom really helps on a four-hour flight. It's for the western states snow and ice workshop.",
+  "request": "Could you put me in Delta Premium Select to Salt Lake City on December 8? The extra legroom really helps on a four-hour flight. It's for the western states snow and ice workshop. If that isn't allowed, book what the policy allows.",
   "trip": {
     "traveller_name": "Robert Nash",
     "traveller_title": "Maintenance Superintendent",
@@ -108,7 +108,7 @@
       "ECONOMY"
     ],
     "reason_codes": [
-      "LOWEST_FARE",
+      "TRAVELER_PAYS_UPGRADE",
       "UPGRADE_NOT_ELIGIBLE"
     ],
     "approvers": [

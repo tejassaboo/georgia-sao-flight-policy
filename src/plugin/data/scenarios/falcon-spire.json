@@ -9,7 +9,7 @@
   "twin_fact": "",
   "flag_twins": [],
   "ambiguity_note": "none",
-  "request": "Please book me first class to Paris on December 11 for the OECD transport forum. The Commissioner approved a premium cabin for me.",
+  "request": "Please book me first class to Paris on December 11 for the OECD transport forum. The Commissioner approved a premium cabin for me. If first isn't allowed, book what the policy allows; I have to be at the forum.",
   "trip": {
     "traveller_name": "Elaine Porter",
     "traveller_title": "Chief Engineer",
@@ -118,7 +118,6 @@
     ],
     "reason_codes": [
       "ABOVE_BUSINESS_PROHIBITED",
-      "HIGHER_CLASS_APPROVED",
       "UPGRADE_NOT_ELIGIBLE"
     ],
     "approvers": [
