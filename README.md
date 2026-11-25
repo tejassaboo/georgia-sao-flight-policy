@@ -1,5 +1,7 @@
 # Georgia Statewide Travel Flight Policy
 
+**Source of the handbook:** https://sao.georgia.gov/media/7861/download. The agent reads it verbatim (bundled at `src/plugin/data/policy.txt`); flights, fares and trips are synthetic.
+
 **No affiliation with the State of Georgia.** The handbook is the State Accounting Office's public *Statewide
 Travel Policy* (effective 04/01/2015, updated 02/01/2022), bundled verbatim for research. It is a published
 government policy, but treat it like the other original handbooks: do not publish this plugin before the course
