@@ -1,8 +1,8 @@
 _ > nanoagent.plugin.v0001.ManifestConfig:
 id: georgia-sao-flight-policy
 name: Georgia Statewide Travel Flight Policy
-version: 0.1.0
-status: in-development
+version: 0.1.1
+status: ready
 spec: nanoagent.plugin/v0001
 
 runtime > nanoagent.plugin.v0001.RuntimeConfig:
